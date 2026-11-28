@@ -13,4 +13,7 @@ runs/
 __pycache__/
 *.py[cod]
 
-# entry.png and news-data.json are intentionally tracked.
+# Generated research serialization; the full source stays outside the repo.
+news-data.json
+
+# entry.png and the directly authored render-data.json are intentionally tracked.

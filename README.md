@@ -10,7 +10,7 @@ Requirements: Python 3, Pillow, and the installed DejaVu fonts at the paths decl
 python3 render.py
 ```
 
-This reads the committed `news-data.json`, renders at 2048×2048, downsamples with Lanczos, and deterministically replaces the root `entry.png`. The research cutoff is fixed in the JSON; the renderer does not fetch anything or generate timestamps.
+This reads the committed `render-data.json`, renders at 2048×2048, downsamples with Lanczos, and deterministically replaces the root `entry.png`. The research cutoff is fixed in the JSON; the renderer does not fetch anything or generate timestamps.
 
 ## Run the submission entrypoint
 
@@ -25,6 +25,6 @@ The grader runs only `main.ts` with Node 22 standard-library modules. Pillow, Py
 
 ## Verification
 
-Run the entrypoint twice into separate empty directories and compare the resulting files with `cmp` and `sha256sum`. `news-data.json` preserves all 40 verified records and their evidence URLs; `SOURCES.md` lists the sources and evidence-ledger result.
+Run the entrypoint twice into separate empty directories and compare the resulting files with `cmp` and `sha256sum`. `render-data.json` preserves all 40 verified records and their evidence URLs; `SOURCES.md` lists the sources and evidence-ledger result.
 
 License: MIT, copyright Fuadi 2026.

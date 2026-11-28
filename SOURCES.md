@@ -2,7 +2,7 @@
 
 Research cutoff fixed for this build: **2026-11-28T15:47:56Z**.
 
-The supplied verified research selection is preserved in `news-data.json`. Evidence-ledger result: **40 stories, 11 regions, 25 fields, 80/80 cited sentences, and 40/40 sources with verbatim evidence**. The page distinguishes events that occurred Thursday but were announced Friday, attributes Iran’s tanker-mine claim, and does not present future votes or pending legislation as completed.
+The supplied verified research selection is preserved in the purpose-built compact `render-data.json`; the full research file remains outside the repository unchanged. Evidence-ledger result: **40 stories, 11 regions, 25 fields, 80/80 cited sentences, and 40/40 sources with verbatim evidence**. The page distinguishes events that occurred Thursday but were announced Friday, attributes Iran’s tanker-mine claim, and does not present future votes or pending legislation as completed.
 
 1. CENTCOM via Anadolu Agency — https://mobil.aa.com.tr/en/americas/us-disables-bulk-carrier-in-gulf-of-oman-says-central-command/4140785
 2. State Council via Anadolu Agency — https://m.aa.com.tr/en/economy/chinese-stocks-post-biggest-rally-in-over-2-years-as-beijing-signals-more-support/4140493

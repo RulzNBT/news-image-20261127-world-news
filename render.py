@@ -6,7 +6,7 @@ import json
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent
-DATA = json.loads((ROOT / "news-data.json").read_text(encoding="utf-8"))
+DATA = json.loads((ROOT / "render-data.json").read_text(encoding="utf-8"))
 STORIES = DATA["stories"]
 BY_ID = {story["id"]: story for story in STORIES}
 SCALE = 2
@@ -172,7 +172,24 @@ def market_scene(c, x, y, w, h):
     c.polygon([(x + 103, y + 2), (x + 95, y + 4), (x + 101, y + 10)], RED)
 
 
-def parliament_scene(c, x, y, w, h):
+def parliament_scene(c, x, y, w, h, full=False):
+    if full:
+        seats = []
+        for row, count in enumerate((18, 22, 28, 30, 32)):
+            radius = 17 + row * 6.5
+            for i in range(count):
+                angle = math.pi + (i + 0.5) * math.pi / count
+                xx = x + w / 2 + math.cos(angle) * radius
+                yy = y + h - 2 + math.sin(angle) * radius * 0.52
+                seats.append(((i + 0.5) / count, xx, yy))
+        assert len(seats) == 130
+        seats.sort(key=lambda seat: (seat[0], seat[2]))
+        for rank, (_, xx, yy) in enumerate(seats):
+            color = GOLD if rank < 65 else RED if rank < 72 else TEAL
+            dot = 1.9 if color == RED else 1.05
+            c.ellipse((xx - dot, yy - dot, xx + dot, yy + dot), fill=color)
+        c.line([(x + 4, y + h), (x + w - 4, y + h)], NAVY, 1.2)
+        return
     for row, count in enumerate((8, 10, 12)):
         radius = 20 + row * 12
         for i in range(count):
@@ -284,10 +301,11 @@ def leads(c):
     c.wrapped(628, 292, "Luxon coalition one seat short", 20.5, 210,
               "serif", NAVY, max_lines=2, leading=1.12, min_size=18)
     c.text(850, 292, "65/130", 25, RED, "serif")
-    c.text(852, 321, "SEATS / FINAL COUNT", 7, MUTED, "bold")
+    c.text(852, 321, "65 COALITION • 130 TOTAL", 6.5, MUTED, "bold")
     c.wrapped(628, 341, "Final vote: Opportunity Party’s seven MPs become pivotal.",
               9.2, 207, "sans", NAVY, max_lines=2, leading=1.15, min_size=8.4)
-    parliament_scene(c, 850, 333, 112, 28)
+    parliament_scene(c, 850, 333, 112, 28, full=True)
+    c.text(850, 363, "7 RED = OPPORTUNITY", 6.4, RED, "bold")
     source_line(c, nz, 628, 376, 348)
 
 
@@ -320,8 +338,8 @@ def secondary_cards(c):
         c.text(x + 8, y + 19, story["status"], 6.8, status_color(story["status"]), "bold")
         draw_icon(c, story["key"], x + w - 37, y + 20)
         title, body = CARD_COPY[story_id]
-        c.wrapped(x + 8, y + 32, title, 12.1, w - 53, "bold", NAVY,
-                  max_lines=3, leading=1.12, min_size=10)
+        c.wrapped(x + 8, y + 32, title, 12.8, w - 53, "bold", NAVY,
+                  max_lines=3, leading=1.12, min_size=10.4)
         c.wrapped(x + 8, y + 75, body, 8.2, w - 16, "sans", NAVY,
                   max_lines=2, leading=1.16, min_size=7.2)
         source_line(c, story, x + 8, y + 100, w - 16)
@@ -372,8 +390,8 @@ def story_index(c):
         c.text(x, y + 0.5, f"{story_id:02d}", 10.2, GOLD, "serif")
         c.fitted(x + 25, y + 1, story["region"].upper(), 6.8, 142,
                  "bold", MUTED, 5.8)
-        c.fitted(x + 25, y + 9.3, INDEX_TITLES[story_id], 9.15, 278,
-                 "sans", color, 7.3)
+        c.fitted(x + 25, y + 9.3, INDEX_TITLES[story_id], 9.75, 278,
+                 "sans", color, 7.6)
         if row < 8:
             c.line([(x, y + 20), (x + 300, y + 20)], PALE, 0.5)
 
