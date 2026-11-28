@@ -1,5 +1,9 @@
 # World Desk — Friday 27 November 2026
 
+[![make.fun · news-image-20261127](https://make.fun/badge/news-image-20261127.svg)](https://make.fun/bounty/news-image-20261127?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261127)
+[![rank](https://make.fun/badge/news-image-20261127/RulzNBT/news-image-20261127-world-news/rank.svg)](https://make.fun/bounty/news-image-20261127/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261127)
+[![reward](https://make.fun/badge/news-image-20261127/RulzNBT/news-image-20261127-world-news/reward.svg)](https://make.fun/bounty/news-image-20261127?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261127)
+
 An original 1024×1024 editorial front page covering the verified research selection of 40 stories across 11 regions and 25 fields. All scenes and icons are drawn geometrically by `render.py`; no external images are used.
 
 ## Offline development render
