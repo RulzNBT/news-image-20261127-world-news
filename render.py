@@ -309,106 +309,81 @@ def leads(c):
     source_line(c, nz, 628, 376, 348)
 
 
-# --- secondary cards and index ---
-CARD_COPY = {
-    4: ("Russia launches 155 drones", "110 downed or suppressed; six oblasts lose power. Six killed, 25 hurt."),
-    5: ("UN: 16 hunger hotspots", "Dec–May outlook: worse hunger ahead; Sudan, South Sudan and Yemen of highest concern."),
-    6: ("Mackenzie guilty over 123 deaths", "High Court: manslaughter; acquitted on 115 other counts."),
-    7: ("Canada court upholds most of Bill 21", "Religious-symbol limits stay; democratic-rights scrutiny remains."),
-    8: ("Bundestag passes €556bn budget", "Vote 317–260; new borrowing planned at €210.4bn."),
-    9: ("India backs 50% more seats", "Cabinet clears Lok Sabha expansion bill; passage still needs two-thirds."),
-    10: ("Cyber incident halts UK benefits", "Universal Credit + PIP services hit; payments continue."),
-    11: ("MSF: Gaza clinic strike kills two", "The victims were staff watchmen; MSF describes a direct hit."),
-}
-
-
-def secondary_cards(c):
-    c.text(36, 403, "8 SECONDARY REPORTS  /  04—11", 10, NAVY, "bold")
-    c.text(988, 403, "IDS 12—40 CONTINUE IN THE WORLD INDEX", 7.8, MUTED, "sans", right=True)
-    for offset, story_id in enumerate(range(4, 12)):
-        story = BY_ID[story_id]
-        col, row = offset % 4, offset // 4
-        x, y, w, h = 36 + col * 242, 420 + row * 128, 226, 120
-        c.rect((x, y, x + w, y + h), fill=WHITE, outline=PALE, width=1, radius=4)
-        c.rect((x, y, x + w, y + 3), fill=status_color(story["status"]))
-        label = f'{story["place"]} / {story["field"]}'.upper()
-        c.fitted(x + 8, y + 8, label, 7.5, w - 16, "bold", MUTED, 6.1)
-        c.text(x + 8, y + 19, story["status"], 7.1, status_color(story["status"]), "bold")
-        draw_icon(c, story["key"], x + w - 37, y + 20)
-        title, body = CARD_COPY[story_id]
-        c.wrapped(x + 8, y + 32, title, 16, w - 48, "bold", NAVY,
-                  max_lines=2, leading=1.12, min_size=14)
-        c.wrapped(x + 8, y + 73, body, 9, w - 16, "sans", NAVY,
-                  max_lines=2, leading=1.16, min_size=8)
-        source_line(c, story, x + 8, y + 108, w - 16)
-
-
-INDEX_TITLES = {
-    12: "Search ends for 14 Pongkor miners",
+# --- six thematic digest panels ---
+DIGEST_TITLES = {
+    4: "Russia launches 155 drones",
+    5: "UN: 16 hotspots face worse hunger",
+    6: "Mackenzie guilty over 123 deaths",
+    7: "Canada court backs most of Bill 21",
+    8: "Bundestag passes €556bn budget",
+    9: "India backs 50% more seats",
+    10: "Cyber incident halts UK benefits",
+    11: "MSF clinic strike kills two staff",
+    12: "Pongkor search ends for 14 miners",
     13: "Malinin sets 114.81 world record",
-    14: "Putin commissions nuclear submarine Perm",
-    15: "S&P +1.6%; Nasdaq +2.3% in short session",
-    16: "France revises Q3 GDP down to −0.2%",
-    17: "US online spending hits $9.7bn by 6:30pm",
-    18: "Brazil jobless rate ties record-low 5.1%",
-    19: "China industrial profits grow 20.1% in Oct.",
-    20: "Norse Atlantic unit files for bankruptcy",
-    21: "OpenAI countersues Apple over trade secrets",
-    22: "Hackers breach US Air Force Cloud One",
-    23: "Iran CLAIM: tanker hit mine in Hormuz",
-    24: "Kuwait summons Iran envoy over Thursday strike",
-    25: "Kyiv offers Black Sea grain-shipping truce",
-    26: "Pakistan, Saudi Arabia, Türkiye hold defence talks",
-    27: "Rights group: 14 killed in RSF attacks",
-    28: "Niger: Thursday raid killed 13 soldiers",
+    14: "Putin commissions submarine Perm",
+    15: "S&P +1.6%; Nasdaq +2.3%",
+    16: "France Q3 GDP revised to −0.2%",
+    17: "US online spending hits $9.7bn",
+    18: "Brazil jobless rate ties 5.1% low",
+    19: "China industrial profits +20.1%",
+    20: "Norse unit files for bankruptcy",
+    21: "OpenAI countersues Apple",
+    22: "Hackers breach Air Force Cloud One",
+    23: "Iran CLAIM: tanker hit mine",
+    24: "Kuwait protests Thursday strike",
+    25: "Kyiv offers Black Sea truce",
+    26: "Pakistan hosts Saudi–Türkiye talks",
+    27: "Rights group: RSF attacks kill 14",
+    28: "Niger: Thursday raid kills 13",
     29: "Students pick Saičić for 27 Dec vote",
-    30: "Lebanon seeks UN peacekeepers into 2027",
-    31: "Seoul returns six rescued fishermen north",
-    32: "Spain inflation slows to 4.1% in November",
-    33: "20 injured in Narayanganj brick-kiln clash",
-    34: "Rocks suggest eruption 6,500m under sea",
-    35: "North Melbourne seals first AFLW three-peat",
-    36: "Gukesh–Sindarov Game 3 drawn; 1.5–1.5",
-    37: "Marquez says he’ll retire after 2026 season",
-    38: "Tokyo core inflation accelerates to 2.9%",
-    39: "El Niño floods kill 34 in Ecuador; Piura swamped",
-    40: "Albanese held second night at San José airport",
+    30: "Lebanon seeks UN force into 2027",
+    31: "Seoul returns six fishermen north",
+    32: "Spain inflation slows to 4.1%",
+    33: "20 hurt in Narayanganj kiln clash",
+    34: "Rocks suggest 6,500m-deep eruption",
+    35: "North Melbourne’s AFLW three-peat",
+    36: "Gukesh–Sindarov: Game 3 drawn",
+    37: "Marquez to retire after 2026 season",
+    38: "Tokyo core inflation rises to 2.9%",
+    39: "El Niño floods kill 34 in Ecuador",
+    40: "Albanese held second night at airport",
 }
 
 
-REGION_CODES = {
-    "Africa": "AFR",
-    "East Asia": "E-AS",
-    "Eastern Europe": "E-EU",
-    "Europe": "EU",
-    "Global": "GLB",
-    "Latin America": "L-AM",
-    "Middle East": "M-E",
-    "North America": "N-AM",
-    "Oceania": "OCE",
-    "South Asia": "S-AS",
-    "Southeast Asia": "SE-AS",
-}
+DIGEST_PANELS = [
+    ("CONFLICT & SECURITY", RED, (4, 11, 14, 23, 24, 25, 27, 28)),
+    ("POLITICS & DIPLOMACY", GOLD, (7, 9, 26, 29, 30, 31, 40)),
+    ("MONEY & WORK", TEAL, (8, 15, 16, 18, 19, 32, 38)),
+    ("PLANET & EVIDENCE", TEAL, (5, 12, 34, 39)),
+    ("BUSINESS & CYBER", NAVY, (10, 17, 20, 21, 22)),
+    ("JUSTICE & SPORT", RED, (6, 13, 33, 35, 36, 37)),
+]
 
 
-def story_index(c):
-    c.text(36, 681, "WORLD INDEX  /  12—40", 10, NAVY, "bold")
-    c.text(988, 681, "40 TOTAL = 3 LEADS + 8 SECONDARY + 29 INDEX", 7.8, MUTED, "bold", right=True)
-    c.line([(36, 696), (988, 696)], NAVY, 1)
-    c.line([(500, 704), (500, 950)], PALE, 1)
-    for story_id in range(12, 41):
-        story = BY_ID[story_id]
-        col = 0 if story_id <= 26 else 1
-        row = story_id - 12 if col == 0 else story_id - 27
-        x, y = 36 + col * 482, 704 + row * 16.4
-        color = RED if story["status"] == "CLAIM" else NAVY
-        c.text(x, y + 1, f"{story_id:02d}", 10.2, GOLD, "serif")
-        c.fitted(x + 24, y + 3.4, REGION_CODES[story["region"]], 6.9, 34,
-                 "bold", MUTED, 5.8)
-        c.fitted(x + 62, y + 1.4, INDEX_TITLES[story_id], 11, 400,
-                 "bold", color, 9.4)
-        if (col == 0 and row < 14) or (col == 1 and row < 13):
-            c.line([(x, y + 15.9), (x + 462, y + 15.9)], PALE, 0.5)
+def digest_panels(c):
+    c.text(36, 403, "SIX DESKS  /  37 MORE REPORTS", 10, NAVY, "bold")
+    c.text(988, 403, "40 TOTAL = 3 LEADS + 37 DIGEST", 7.8, MUTED, "bold", right=True)
+    for panel_index, (title, accent, story_ids) in enumerate(DIGEST_PANELS):
+        x = 36 + (panel_index % 3) * 324
+        y = 420 + (panel_index // 3) * 260
+        w, h = 304, 244
+        c.rect((x, y, x + w, y + h), fill=WHITE, outline=PALE, width=1, radius=5)
+        c.rect((x, y, x + w, y + 3), fill=accent)
+        c.text(x + 10, y + 9, title, 11.5, NAVY, "bold")
+        c.text(x + w - 10, y + 11, f"{len(story_ids)} REPORTS", 6.8, MUTED, "bold", right=True)
+        c.line([(x + 10, y + 29), (x + w - 10, y + 29)], accent, 0.8)
+        for row, story_id in enumerate(story_ids):
+            story = BY_ID[story_id]
+            sy = y + 36 + row * 25
+            color = RED if story["status"] == "CLAIM" else NAVY
+            meta = f'{story_id:02d} {story["place"]} • {story["source"]} • {story["status"]}'
+            c.fitted(x + 10, sy, meta, 5.8, w - 20, "sans",
+                     RED if story["status"] == "CLAIM" else MUTED, 5)
+            c.fitted(x + 10, sy + 7.3, DIGEST_TITLES[story_id], 15, w - 20,
+                     "bold", color, 13)
+            if row < len(story_ids) - 1:
+                c.line([(x + 10, sy + 24.3), (x + w - 10, sy + 24.3)], PALE, 0.45)
 
 
 # --- checks, legend, and output ---
@@ -430,15 +405,15 @@ def footer(c):
 
 
 def main():
-    assert set(CARD_COPY) == set(range(4, 12))
-    assert set(INDEX_TITLES) == set(range(12, 41))
-    assert set(REGION_CODES) == {story["region"] for story in STORIES}
-    assert set(range(1, 4)) | set(CARD_COPY) | set(INDEX_TITLES) == set(BY_ID)
+    digest_ids = [story_id for _, _, ids in DIGEST_PANELS for story_id in ids]
+    assert len(digest_ids) == 37 and len(set(digest_ids)) == 37
+    assert set(digest_ids) == set(range(4, 41))
+    assert set(DIGEST_TITLES) == set(digest_ids)
+    assert set(range(1, 4)) | set(digest_ids) == set(BY_ID)
     c = Canvas()
     masthead(c)
     leads(c)
-    secondary_cards(c)
-    story_index(c)
+    digest_panels(c)
     footer(c)
     output = c.image.resize((W, H), Image.Resampling.LANCZOS)
     target = ROOT / "entry.png"
@@ -450,7 +425,7 @@ def main():
     size = target.stat().st_size
     assert size <= 1024 * 1024, size
     print(f"wrote {target} | 1024x1024 | {size} bytes")
-    print("reconciled: 40 stories | 3 leads + 8 secondary + 29 index | 11 regions | 25 fields")
+    print("reconciled: 40 stories | 3 leads + 37 digest | 11 regions | 25 fields")
 
 
 if __name__ == "__main__":
