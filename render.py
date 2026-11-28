@@ -342,7 +342,7 @@ def essential_cards(c):
         w, h = 304, 160
         c.rect((x, y, x + w, y + h), fill=WHITE, outline=PALE, width=1, radius=5)
         c.rect((x, y, x + w, y + 3), fill=status_color(story["status"]))
-        label = f'{story_id:02d} {story["place"]} / {story["field"]}'.upper()
+        label = f'{offset + 4:02d} {story["place"]} / {story["field"]}'.upper()
         c.fitted(x + 10, y + 9, label, 7.7, w - 62, "bold", MUTED, 6.4)
         meta = f'{story["source"]} • {story["status"]}'
         c.fitted(x + 10, y + 21, meta, 6.7, w - 62, "sans",
