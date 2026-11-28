@@ -247,13 +247,21 @@ def draw_icon(c, key, x, y, color=NAVY):
                 (x + 18, y + 10), (x + 20, y + 15), (x + 15, y + 12),
                 (x + 10, y + 15), (x + 12, y + 10), (x + 7, y + 7),
                 (x + 13, y + 7), (x + 15, y + 2)], GOLD, 1.2)
+    elif key == "ecuador":
+        c.polygon([(x + 2, y + 13), (x + 14, y + 3), (x + 26, y + 13)], NAVY)
+        c.rect((x + 6, y + 12, x + 22, y + 23), fill=GOLD)
+        c.rect((x + 12, y + 16, x + 17, y + 23), fill=NAVY)
+        for i in range(3):
+            yy = y + 18 + i * 4
+            c.line([(x + 1, yy), (x + 7, yy - 2), (x + 14, yy),
+                    (x + 21, yy - 2), (x + 28, yy)], TEAL, 1.4)
     else:
         c.ellipse((x + 3, y + 3, x + 25, y + 25), outline=color, width=1)
 
 
 # --- page sections ---
 def masthead(c):
-    c.text(36, 18, "WORLD DESK  /  ONE DAY  /  40 REPORTS  /  11 REGIONS  /  25 FIELDS",
+    c.text(36, 18, "WORLD DESK  /  ONE DAY  /  12 ESSENTIAL REPORTS  /  11 REGIONS  /  10 FIELDS",
            9.2, MUTED, "bold")
     c.text(36, 46, "FRIDAY", 27, NAVY, "bold")
     c.text(183, 35, "27", 57, RED, "serif")
@@ -309,81 +317,42 @@ def leads(c):
     source_line(c, nz, 628, 376, 348)
 
 
-# --- six thematic digest panels ---
-DIGEST_TITLES = {
-    4: "Russia launches 155 drones",
-    5: "UN: 16 hotspots face worse hunger",
-    6: "Mackenzie guilty over 123 deaths",
-    7: "Canada court backs most of Bill 21",
-    8: "Bundestag passes €556bn budget",
-    9: "India backs 50% more seats",
-    10: "Cyber incident halts UK benefits",
-    11: "MSF clinic strike kills two staff",
-    12: "Pongkor search ends for 14 miners",
-    13: "Malinin sets 114.81 world record",
-    14: "Putin commissions submarine Perm",
-    15: "S&P +1.6%; Nasdaq +2.3%",
-    16: "France Q3 GDP revised to −0.2%",
-    17: "US online spending hits $9.7bn",
-    18: "Brazil jobless rate ties 5.1% low",
-    19: "China industrial profits +20.1%",
-    20: "Norse unit files for bankruptcy",
-    21: "OpenAI countersues Apple",
-    22: "Hackers breach Air Force Cloud One",
-    23: "Iran CLAIM: tanker hit mine",
-    24: "Kuwait protests Thursday strike",
-    25: "Kyiv offers Black Sea truce",
-    26: "Pakistan hosts Saudi–Türkiye talks",
-    27: "Rights group: RSF attacks kill 14",
-    28: "Niger: Thursday raid kills 13",
-    29: "Students pick Saičić for 27 Dec vote",
-    30: "Lebanon seeks UN force into 2027",
-    31: "Seoul returns six fishermen north",
-    32: "Spain inflation slows to 4.1%",
-    33: "20 hurt in Narayanganj kiln clash",
-    34: "Rocks suggest 6,500m-deep eruption",
-    35: "North Melbourne’s AFLW three-peat",
-    36: "Gukesh–Sindarov: Game 3 drawn",
-    37: "Marquez to retire after 2026 season",
-    38: "Tokyo core inflation rises to 2.9%",
-    39: "El Niño floods kill 34 in Ecuador",
-    40: "Albanese held second night at airport",
+# --- nine essential reports ---
+ESSENTIAL_IDS = (4, 5, 6, 7, 8, 9, 11, 12, 39)
+ESSENTIAL_COPY = {
+    4: ("Russia launches 155 drones", "110 downed or suppressed; six oblasts lose power. Six killed, 25 hurt over the past day."),
+    5: ("UN: 16 hunger hotspots set to worsen", "Dec–May outlook warns of worsening hunger; Sudan, South Sudan, Somalia, northern Nigeria and Yemen at highest concern."),
+    6: ("Mackenzie guilty over 123 deaths", "High Court: manslaughter; acquitted on 115 other counts."),
+    7: ("Canada court upholds most of Bill 21", "Religious-symbol limits stay; democratic-rights scrutiny remains."),
+    8: ("Bundestag passes €556bn budget", "Vote 317–260; new borrowing planned at €210.4bn."),
+    9: ("India backs 50% more seats", "Cabinet clears Lok Sabha expansion bill; passage still needs two-thirds."),
+    11: ("MSF clinic strike kills two staff", "The victims were staff watchmen; MSF describes a direct hit."),
+    12: ("Pongkor search ends for 14 miners", "Authorities cite rescuer danger; abandoned mine monitored 24 hours."),
+    39: ("El Niño floods kill 34 in Ecuador", "Ecuador’s disaster agency reports 34 deaths; Piura, Peru swamped after 12 hours of rain."),
 }
 
 
-DIGEST_PANELS = [
-    ("CONFLICT & SECURITY", RED, (4, 11, 14, 23, 24, 25, 27, 28)),
-    ("POLITICS & DIPLOMACY", GOLD, (7, 9, 26, 29, 30, 31, 40)),
-    ("MONEY & WORK", TEAL, (8, 15, 16, 18, 19, 32, 38)),
-    ("PLANET & EVIDENCE", TEAL, (5, 12, 34, 39)),
-    ("BUSINESS & CYBER", NAVY, (10, 17, 20, 21, 22)),
-    ("JUSTICE & SPORT", RED, (6, 13, 33, 35, 36, 37)),
-]
-
-
-def digest_panels(c):
-    c.text(36, 403, "SIX DESKS  /  37 MORE REPORTS", 10, NAVY, "bold")
-    c.text(988, 403, "40 TOTAL = 3 LEADS + 37 DIGEST", 7.8, MUTED, "bold", right=True)
-    for panel_index, (title, accent, story_ids) in enumerate(DIGEST_PANELS):
-        x = 36 + (panel_index % 3) * 324
-        y = 420 + (panel_index // 3) * 260
-        w, h = 304, 244
+def essential_cards(c):
+    c.text(36, 403, "THE DAY IN 12 REPORTS", 10, NAVY, "bold")
+    c.text(988, 403, "3 LEADS + 9 ESSENTIAL", 7.8, MUTED, "bold", right=True)
+    for offset, story_id in enumerate(ESSENTIAL_IDS):
+        story = BY_ID[story_id]
+        x = 36 + (offset % 3) * 324
+        y = 420 + (offset // 3) * 172
+        w, h = 304, 160
         c.rect((x, y, x + w, y + h), fill=WHITE, outline=PALE, width=1, radius=5)
-        c.rect((x, y, x + w, y + 3), fill=accent)
-        c.text(x + 10, y + 9, title, 11.5, NAVY, "bold")
-        c.text(x + w - 10, y + 11, f"{len(story_ids)} REPORTS", 6.8, MUTED, "bold", right=True)
-        c.line([(x + 10, y + 29), (x + w - 10, y + 29)], accent, 0.8)
-        for row, story_id in enumerate(story_ids):
-            story = BY_ID[story_id]
-            sy = y + 36 + row * 25
-            color = RED if story["status"] == "CLAIM" else NAVY
-            meta = f'{story_id:02d} {story["place"]} • {story["source"]} • {story["status"]}'
-            c.fitted(x + 10, sy, meta, 5.8, w - 20, "sans",
-                     RED if story["status"] == "CLAIM" else MUTED, 5)
-            c.fitted(x + 10, sy + 7.3, DIGEST_TITLES[story_id], 15, w - 20,
-                     "bold", color, 13)
-            if row < len(story_ids) - 1:
-                c.line([(x + 10, sy + 24.3), (x + w - 10, sy + 24.3)], PALE, 0.45)
+        c.rect((x, y, x + w, y + 3), fill=status_color(story["status"]))
+        label = f'{story_id:02d} {story["place"]} / {story["field"]}'.upper()
+        c.fitted(x + 10, y + 9, label, 7.7, w - 62, "bold", MUTED, 6.4)
+        meta = f'{story["source"]} • {story["status"]}'
+        c.fitted(x + 10, y + 21, meta, 6.7, w - 62, "sans",
+                 status_color(story["status"]), 5.8)
+        draw_icon(c, story["key"], x + w - 43, y + 9)
+        title, body = ESSENTIAL_COPY[story_id]
+        c.wrapped(x + 10, y + 38, title, 19, w - 20, "bold", NAVY,
+                  max_lines=3, leading=1.1, min_size=16)
+        c.wrapped(x + 10, y + 105, body, 10.5, w - 20, "sans", NAVY,
+                  max_lines=3, leading=1.18, min_size=9.5)
 
 
 # --- checks, legend, and output ---
@@ -405,15 +374,18 @@ def footer(c):
 
 
 def main():
-    digest_ids = [story_id for _, _, ids in DIGEST_PANELS for story_id in ids]
-    assert len(digest_ids) == 37 and len(set(digest_ids)) == 37
-    assert set(digest_ids) == set(range(4, 41))
-    assert set(DIGEST_TITLES) == set(digest_ids)
-    assert set(range(1, 4)) | set(digest_ids) == set(BY_ID)
+    displayed_ids = (1, 2, 3) + ESSENTIAL_IDS
+    assert len(displayed_ids) == 12 and len(set(displayed_ids)) == 12
+    assert set(displayed_ids) == {1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 39}
+    assert set(ESSENTIAL_COPY) == set(ESSENTIAL_IDS)
+    displayed = [BY_ID[story_id] for story_id in displayed_ids]
+    assert len({story["region"] for story in displayed}) == 11
+    assert len({story["field"] for story in displayed}) == 10
+    assert len(STORIES) == 40
     c = Canvas()
     masthead(c)
     leads(c)
-    digest_panels(c)
+    essential_cards(c)
     footer(c)
     output = c.image.resize((W, H), Image.Resampling.LANCZOS)
     target = ROOT / "entry.png"
@@ -425,7 +397,7 @@ def main():
     size = target.stat().st_size
     assert size <= 1024 * 1024, size
     print(f"wrote {target} | 1024x1024 | {size} bytes")
-    print("reconciled: 40 stories | 3 leads + 37 digest | 11 regions | 25 fields")
+    print("reconciled: 12 displayed | 3 leads + 9 essential | 11 regions | 10 fields | research: 40 stories / 25 fields")
 
 
 if __name__ == "__main__":
