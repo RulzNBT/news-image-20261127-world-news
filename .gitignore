@@ -1,0 +1,16 @@
+# Local run outputs
+out/
+output/
+runs/
+
+# Caches and logs
+.cache/
+.pytest_cache/
+*.log
+*.tmp
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# entry.png and news-data.json are intentionally tracked.

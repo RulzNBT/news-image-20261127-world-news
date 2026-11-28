@@ -1,0 +1,30 @@
+# World Desk — Friday 27 November 2026
+
+An original 1024×1024 editorial front page covering the verified research selection of 40 stories across 11 regions and 25 fields. All scenes and icons are drawn geometrically by `render.py`; no external images are used.
+
+## Offline development render
+
+Requirements: Python 3, Pillow, and the installed DejaVu fonts at the paths declared in `render.py`.
+
+```sh
+python3 render.py
+```
+
+This reads the committed `news-data.json`, renders at 2048×2048, downsamples with Lanczos, and deterministically replaces the root `entry.png`. The research cutoff is fixed in the JSON; the renderer does not fetch anything or generate timestamps.
+
+## Run the submission entrypoint
+
+```sh
+mkdir -p out
+MAKEFUN_OUTPUT_DIR="$PWD/out" node main.ts
+```
+
+`main.ts` creates the selected output directory, copies the committed root `entry.png` to `entry.png` there, and sets mode 0644. With no `MAKEFUN_OUTPUT_DIR`, it writes `/output/entry.png`.
+
+The grader runs only `main.ts` with Node 22 standard-library modules. Pillow, Python, the research files, and the development renderer are not required at grading runtime. The entrypoint performs no network access and has no package dependencies.
+
+## Verification
+
+Run the entrypoint twice into separate empty directories and compare the resulting files with `cmp` and `sha256sum`. `news-data.json` preserves all 40 verified records and their evidence URLs; `SOURCES.md` lists the sources and evidence-ledger result.
+
+License: MIT, copyright Fuadi 2026.
