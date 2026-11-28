@@ -262,7 +262,7 @@ def masthead(c):
     c.text(790, 69, "NEWS / 27", 15, TEAL, "bold")
     c.text(988, 22, "N° 001", 8.5, MUTED, "bold", right=True)
     cutoff = DATA["research_cutoff_utc"]
-    c.text(36, 98, f"RESEARCH CUTOFF  {cutoff}  •  EVENTS OR FIRST REPORTS ON FRIDAY, ANY TIMEZONE",
+    c.text(36, 98, f"RESEARCH CUTOFF  {cutoff} (fixed)  •  EVENTS OR FIRST REPORTS ON FRIDAY, ANY TIMEZONE",
            8.4, MUTED, "sans")
     c.line([(36, 115), (988, 115)], NAVY, 2)
     c.line([(36, 119), (988, 119)], GOLD, 0.8)
@@ -311,41 +311,41 @@ def leads(c):
 
 # --- secondary cards and index ---
 CARD_COPY = {
-    4: ("Russia launches 155 drones", "110 downed or suppressed; six oblasts lose power. Six killed, 25 hurt over the past day."),
-    5: ("UN: hunger to worsen in 16 hotspots", "Dec–May outlook; highest concern includes Sudan, Somalia, northern Nigeria and Yemen."),
-    6: ("Mackenzie convicted over 123 deaths", "High Court: manslaughter; acquitted on 115 other counts."),
-    7: ("Canada court largely upholds Bill 21", "Religious-symbol limits stay; democratic-rights scrutiny preserved."),
+    4: ("Russia launches 155 drones", "110 downed or suppressed; six oblasts lose power. Six killed, 25 hurt."),
+    5: ("UN: 16 hunger hotspots", "Dec–May outlook: worse hunger ahead; Sudan, South Sudan and Yemen of highest concern."),
+    6: ("Mackenzie guilty over 123 deaths", "High Court: manslaughter; acquitted on 115 other counts."),
+    7: ("Canada court upholds most of Bill 21", "Religious-symbol limits stay; democratic-rights scrutiny remains."),
     8: ("Bundestag passes €556bn budget", "Vote 317–260; new borrowing planned at €210.4bn."),
-    9: ("India cabinet backs 50% more seats", "Lok Sabha expansion bill; passage still needs two-thirds."),
-    10: ("Cyber incident halts UK benefit services", "Universal Credit + PIP affected; payments continue."),
-    11: ("MSF: Gaza clinic strike kills two staff", "Victims were watchmen; MSF describes a direct hit."),
-    12: ("Search ends for 14 Pongkor miners", "Rescuer danger cited; abandoned mine monitored 24 hours."),
-    13: ("Malinin sets 114.81 world record", "NHK Trophy short program; quad flip and quad Lutz–triple toe."),
+    9: ("India backs 50% more seats", "Cabinet clears Lok Sabha expansion bill; passage still needs two-thirds."),
+    10: ("Cyber incident halts UK benefits", "Universal Credit + PIP services hit; payments continue."),
+    11: ("MSF: Gaza clinic strike kills two", "The victims were staff watchmen; MSF describes a direct hit."),
 }
 
 
 def secondary_cards(c):
-    c.text(36, 403, "10 SECONDARY REPORTS", 10, NAVY, "bold")
-    c.text(988, 403, "ACTOR + EVENT + KEY NUMBER + SOURCE + STATUS", 7.8, MUTED, "sans", right=True)
-    for offset, story_id in enumerate(range(4, 14)):
+    c.text(36, 403, "8 SECONDARY REPORTS  /  04—11", 10, NAVY, "bold")
+    c.text(988, 403, "IDS 12—40 CONTINUE IN THE WORLD INDEX", 7.8, MUTED, "sans", right=True)
+    for offset, story_id in enumerate(range(4, 12)):
         story = BY_ID[story_id]
-        col, row = offset % 5, offset // 5
-        x, y, w, h = 36 + col * 192, 420 + row * 120, 184, 112
+        col, row = offset % 4, offset // 4
+        x, y, w, h = 36 + col * 242, 420 + row * 128, 226, 120
         c.rect((x, y, x + w, y + h), fill=WHITE, outline=PALE, width=1, radius=4)
         c.rect((x, y, x + w, y + 3), fill=status_color(story["status"]))
         label = f'{story["place"]} / {story["field"]}'.upper()
-        c.fitted(x + 8, y + 8, label, 7.2, w - 16, "bold", MUTED, 5.7)
-        c.text(x + 8, y + 19, story["status"], 6.8, status_color(story["status"]), "bold")
+        c.fitted(x + 8, y + 8, label, 7.5, w - 16, "bold", MUTED, 6.1)
+        c.text(x + 8, y + 19, story["status"], 7.1, status_color(story["status"]), "bold")
         draw_icon(c, story["key"], x + w - 37, y + 20)
         title, body = CARD_COPY[story_id]
-        c.wrapped(x + 8, y + 32, title, 12.8, w - 53, "bold", NAVY,
-                  max_lines=3, leading=1.12, min_size=10.4)
-        c.wrapped(x + 8, y + 75, body, 8.2, w - 16, "sans", NAVY,
-                  max_lines=2, leading=1.16, min_size=7.2)
-        source_line(c, story, x + 8, y + 100, w - 16)
+        c.wrapped(x + 8, y + 32, title, 16, w - 48, "bold", NAVY,
+                  max_lines=2, leading=1.12, min_size=14)
+        c.wrapped(x + 8, y + 73, body, 9, w - 16, "sans", NAVY,
+                  max_lines=2, leading=1.16, min_size=8)
+        source_line(c, story, x + 8, y + 108, w - 16)
 
 
 INDEX_TITLES = {
+    12: "Search ends for 14 Pongkor miners",
+    13: "Malinin sets 114.81 world record",
     14: "Putin commissions nuclear submarine Perm",
     15: "S&P +1.6%; Nasdaq +2.3% in short session",
     16: "France revises Q3 GDP down to −0.2%",
@@ -376,60 +376,64 @@ INDEX_TITLES = {
 }
 
 
+REGION_CODES = {
+    "Africa": "AFR",
+    "East Asia": "E-AS",
+    "Eastern Europe": "E-EU",
+    "Europe": "EU",
+    "Global": "GLB",
+    "Latin America": "L-AM",
+    "Middle East": "M-E",
+    "North America": "N-AM",
+    "Oceania": "OCE",
+    "South Asia": "S-AS",
+    "Southeast Asia": "SE-AS",
+}
+
+
 def story_index(c):
-    c.text(36, 667, "THE WORLD INDEX  /  14—40", 10, NAVY, "bold")
-    c.text(988, 667, "40 TOTAL = 13 FULL REPORTS + 27 INDEX ENTRIES", 7.8, MUTED, "bold", right=True)
-    c.line([(36, 682), (988, 682)], NAVY, 1)
-    c.line([(348, 688), (348, 876)], PALE, 1)
-    c.line([(652, 688), (652, 876)], PALE, 1)
-    for story_id in range(14, 41):
+    c.text(36, 681, "WORLD INDEX  /  12—40", 10, NAVY, "bold")
+    c.text(988, 681, "40 TOTAL = 3 LEADS + 8 SECONDARY + 29 INDEX", 7.8, MUTED, "bold", right=True)
+    c.line([(36, 696), (988, 696)], NAVY, 1)
+    c.line([(500, 704), (500, 950)], PALE, 1)
+    for story_id in range(12, 41):
         story = BY_ID[story_id]
-        col, row = (story_id - 14) // 9, (story_id - 14) % 9
-        x, y = 36 + col * 324, 688 + row * 20.7
+        col = 0 if story_id <= 26 else 1
+        row = story_id - 12 if col == 0 else story_id - 27
+        x, y = 36 + col * 482, 704 + row * 16.4
         color = RED if story["status"] == "CLAIM" else NAVY
-        c.text(x, y + 0.5, f"{story_id:02d}", 10.2, GOLD, "serif")
-        c.fitted(x + 25, y + 1, story["region"].upper(), 6.8, 142,
+        c.text(x, y + 1, f"{story_id:02d}", 10.2, GOLD, "serif")
+        c.fitted(x + 24, y + 3.4, REGION_CODES[story["region"]], 6.9, 34,
                  "bold", MUTED, 5.8)
-        c.fitted(x + 25, y + 9.3, INDEX_TITLES[story_id], 9.75, 278,
-                 "sans", color, 7.6)
-        if row < 8:
-            c.line([(x, y + 20), (x + 300, y + 20)], PALE, 0.5)
+        c.fitted(x + 62, y + 1.4, INDEX_TITLES[story_id], 11, 400,
+                 "bold", color, 9.4)
+        if (col == 0 and row < 14) or (col == 1 and row < 13):
+            c.line([(x, y + 15.9), (x + 462, y + 15.9)], PALE, 0.5)
 
 
 # --- checks, legend, and output ---
 def footer(c):
-    c.rect((28, 888, 996, 1010), fill="#EAE2D1", radius=4)
-    c.line([(648, 898), (648, 1000)], "#C9BEA7", 1)
-    c.text(36, 899, "DATE CHECK", 10, RED, "bold")
-    cutoff = DATA["research_cutoff_utc"]
-    notes = [
-        "Included: happened or first reported Friday 27 Nov 2026 in any timezone.",
-        f"Research cutoff: {cutoff} (fixed). Earlier first-reports + future events excluded.",
-        "Thursday strike/raid are dated above; Friday announcements are not re-dated.",
-        "Serbia’s 27 Dec vote is upcoming, not a result; India’s bill still needs passage.",
-    ]
-    for i, note in enumerate(notes):
-        c.fitted(36, 917 + i * 13, note, 8.6, 596, "sans", NAVY, 7.5)
-    c.text(36, 975, "Coverage: Friday’s verified selection; forecasts remain attributed outlooks.",
-           8.2, MUTED, "sans")
-    c.text(36, 994, "ORIGINAL DRAWN / VECTOR SCENES — NOT PHOTOS  •  SOURCES: VERIFIED RESEARCH LEDGER",
-           7.6, MUTED, "bold")
-
-    c.text(666, 899, "HOW SURE", 10, NAVY, "bold")
-    legend = [
-        ("OFFICIAL", "Authority statement or data"),
-        ("CONFIRMED", "Result or market data"),
-        ("REPORTED", "Attributed news reporting"),
-        ("ON RECORD", "Named actor’s statement"),
-        ("CLAIM", "One-sided; not verified"),
-    ]
-    for i, (label, definition) in enumerate(legend):
-        yy = 918 + i * 15
-        c.text(666, yy, label, 7.3, status_color(label), "bold")
-        c.fitted(752, yy, definition, 7.8, 228, "sans", NAVY, 7)
+    c.rect((28, 956, 996, 1010), fill="#EAE2D1", radius=4)
+    c.line([(648, 963), (648, 1003)], "#C9BEA7", 1)
+    c.text(36, 963, "DATE CHECK", 8.8, RED, "bold")
+    c.fitted(36, 977,
+             "Included: happened or first reported Fri 27 Nov 2026, any timezone; earlier reports + future events excluded.",
+             8, 596, "sans", NAVY, 7.2)
+    c.fitted(36, 991,
+             "Thursday events dated; Serbia vote + India bill pending • Original vectors, not photos.",
+             8, 596, "sans", NAVY, 7.2)
+    c.text(666, 963, "HOW SURE", 8.8, NAVY, "bold")
+    c.fitted(666, 977, "OFFICIAL authority • CONFIRMED result • REPORTED attributed",
+             7.2, 314, "sans", NAVY, 6.6)
+    c.fitted(666, 991, "ON RECORD named actor • CLAIM one-sided / unverified",
+             7.2, 314, "sans", NAVY, 6.6)
 
 
 def main():
+    assert set(CARD_COPY) == set(range(4, 12))
+    assert set(INDEX_TITLES) == set(range(12, 41))
+    assert set(REGION_CODES) == {story["region"] for story in STORIES}
+    assert set(range(1, 4)) | set(CARD_COPY) | set(INDEX_TITLES) == set(BY_ID)
     c = Canvas()
     masthead(c)
     leads(c)
@@ -446,7 +450,7 @@ def main():
     size = target.stat().st_size
     assert size <= 1024 * 1024, size
     print(f"wrote {target} | 1024x1024 | {size} bytes")
-    print("reconciled: 40 stories | 13 main + 27 index | 11 regions | 25 fields")
+    print("reconciled: 40 stories | 3 leads + 8 secondary + 29 index | 11 regions | 25 fields")
 
 
 if __name__ == "__main__":
