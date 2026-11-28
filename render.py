@@ -41,11 +41,11 @@ COPY = {
         "Thursday strike, announced Friday; CENTCOM says crew unharmed."),
     2: ("CSI 300 jumps 4.17% as Beijing acts",
         "State Council urges state funds, dividends and buybacks."),
-    3: ("Luxon coalition ends one seat short",
+    3: ("Luxon: 65/130, one seat short",
         "Final count: 65/130; Opportunity’s seven MPs pivotal."),
     4: ("Russia launches 155 drones",
         "110 downed or suppressed; six oblasts lose power."),
-    5: ("UN: 16 hunger hotspots set to worsen",
+    5: ("UN: 16 hunger hotspots at risk",
         "Dec–May outlook warns of worsening hunger in fragile regions."),
     7: ("Canada court upholds most of Bill 21",
         "Religious-symbol limits stay; democratic-rights scrutiny remains."),
@@ -153,7 +153,7 @@ def masthead(c):
     c.line([(36, 119), (988, 119)], GOLD, 0.8)
 
 
-def paste_illustration(c, story_id, x, y, w=288, h=220):
+def paste_illustration(c, story_id, x, y, w=288, h=250):
     path = ROOT / "assets" / "clean" / ASSETS[story_id]
     with Image.open(path) as source:
         source = source.convert("RGB")
@@ -175,14 +175,12 @@ def image_cards(c):
         c.rect((x, y, x + w, y + 4), fill=status_color(story["status"]), radius=4)
         paste_illustration(c, story_id, x + 8, y + 8)
         label = f'{offset + 1:02d}  {story["place"]} / {story["field"]}'.upper()
-        c.fitted(x + 10, y + 239, label, 8.2, w - 20, "bold", MUTED, 7)
-        title, body = COPY[story_id]
-        c.wrapped(x + 10, y + 259, title, 23, w - 20, "bold", NAVY,
-                  max_lines=2, leading=1.08, min_size=20)
-        c.wrapped(x + 10, y + 316, body, 14.5, w - 20, "bold", NAVY,
-                  max_lines=2, leading=1.12, min_size=13)
+        c.fitted(x + 10, y + 269, label, 8.4, w - 20, "bold", MUTED, 7.2)
+        title, _ = COPY[story_id]
+        c.wrapped(x + 10, y + 290, title, 26, w - 20, "bold", NAVY,
+                  max_lines=2, leading=1.08, min_size=23)
         meta = f'{story["source"]}  •  {story["status"]}'
-        c.fitted(x + 10, y + 374, meta, 8.8, w - 20, "bold",
+        c.fitted(x + 10, y + 374, meta, 9, w - 20, "bold",
                  status_color(story["status"]), 7.5)
 
 
